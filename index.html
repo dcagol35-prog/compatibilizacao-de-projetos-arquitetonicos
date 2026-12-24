@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Daniel Cagol, engenharia e design</title>
+<meta name="claude:search" content="Portfólio de escritório de engenharia e design que une arquitetura e projetos complementares. Traz um modelo 3D interativo de uma casa em camadas (estrutura, hidrossanitário, elétrica, climatização e arquitetura) que a pessoa separa, junta e gira, além de galeria de renders, pontos de compatibilização e contato. Visual com fotos grandes, laranja-madeira e marrom escuro.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100d);--ink:light-dark(#20150f,#f6ece3);--mut:light-dark(#66554a,#c3b1a3);--fio:light-dark(#d9cec4,#46362c);--conc:light-dark(#ddd5ca,#2a1f19);--mad:#b3440f;--esc:#1e1410}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,52px)}
+h3{font-size:26px;font-weight:800}
+p{margin:0;max-width:62ch}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffc21a;outline-offset:3px}
+.b{padding:clamp(44px,7vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+/* Abertura */
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--mad);color:#fff;min-height:min(780px,92vh)}
+.ab .tx{padding:28px clamp(20px,3.4vw,52px) 36px max(5vw,16px);display:flex;flex-direction:column;gap:22px}
+.marca{font-weight:700;font-size:18px;line-height:1.25}
+.marca span{display:block;font-weight:400}
+.ab h1{font-size:clamp(40px,5vw,64px);margin-top:auto}
+.ab p{font-size:18px}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#fff;color:#20150f;font-weight:700;text-decoration:none;border:2px solid #fff}
+.bt.v{background:none;color:#fff}
+.ab figure{margin:0;position:relative;overflow:hidden}
+.ab svg{position:absolute;inset:0;width:100%;height:100%}
+.ab figcaption{position:absolute;right:0;bottom:0;background:rgba(30,20,16,.86);padding:7px 12px;font-size:13px}
+
+/* Camadas */
+.cam{background:var(--esc);color:#f8eee6}
+.cam .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:start}
+.cam .lado{display:grid;gap:24px}
+#palco{position:relative;height:clamp(620px,96vh,940px);background:radial-gradient(ellipse at 50% 45%,#5b2c15,#1e1410 72%);touch-action:pan-y;cursor:grab;overflow:hidden}
+#palco:active{cursor:grabbing}
+#palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#palco .sem{position:absolute;inset:0;object-fit:contain}
+#palco.ativo .sem{display:none}
+.etq{position:absolute;left:14px;transform:translateY(-50%);font-weight:700;font-size:15px;padding:4px 10px;background:var(--c);color:#1e1410;pointer-events:none;transition:opacity .2s}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid #5a463a}
+.lista label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 14px;padding:13px 0;border-bottom:1px solid #5a463a;cursor:pointer;min-height:44px}
+.lista b{font:800 23px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.lista span{grid-column:2;color:#dccabd;font-size:15.5px;line-height:1.45}
+input[type=checkbox]{appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--c,#fff);cursor:pointer}
+input[type=checkbox]:checked{background:var(--c,#fff);box-shadow:inset 0 0 0 3px var(--esc)}
+.ctl{display:grid;gap:12px}
+.ctl>label{font-weight:700}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff8a3d;cursor:pointer}
+.ctl .bts button{min-height:46px;padding:0 18px;font:700 16px Archivo,Arial,sans-serif;color:#fff;background:var(--mad);border:0;cursor:pointer}
+.rx{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.nota{font-size:14px;color:#cbb7a9}
+
+/* Projetos */
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding:0 12px}
+.gal figure{margin:0;position:relative;grid-column:span var(--s);height:clamp(280px,var(--h),720px);overflow:hidden;background:var(--conc)}
+.gal .alta img{object-position:50% 0}
+.gal figcaption{position:absolute;left:0;bottom:0;max-width:92%;background:var(--mad);color:#fff;padding:10px 16px;font:800 22px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.gal small{display:block;font:400 14px/1.35 Archivo,Arial,sans-serif;margin-top:3px}
+
+/* Encontros */
+.enc{background:var(--conc)}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:32px}
+.par div{border-top:3px solid var(--ink);padding:18px 0 28px;display:grid;gap:9px;align-content:start}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch i{font-style:normal;font-weight:700;font-size:14px;padding:3px 10px;color:#1e1410}
+
+/* Escopo e contato */
+.esc{columns:3;column-gap:48px;list-style:none;padding:0;margin:32px 0 0}
+.esc li{break-inside:avoid;border-top:1px solid var(--fio);padding:14px 0;font:800 25px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.fim{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--mad);color:#fff}
+.fim .tx{padding:clamp(40px,6vw,84px) clamp(20px,4vw,60px) clamp(40px,6vw,84px) max(5vw,16px);display:grid;gap:22px;align-content:center;order:2;padding-left:clamp(20px,4vw,60px)}
+.fim img{min-height:340px}
+.fim dl{margin:0;display:grid;gap:6px;font-size:18px}
+@media(max-width:860px){
+ .ab,.cam .in,.topo,.par,.fim{grid-template-columns:minmax(0,1fr)}
+ .ab{min-height:0}.ab .tx{padding-right:16px;padding-bottom:26px}.ab h1{margin-top:20px}
+ .ab figure{aspect-ratio:4/3.5}
+ #palco{order:-1;height:640px;margin:0 -5vw}
+ .cam .intro{order:-2}.cam .lado{display:contents}
+ .gal figure{grid-column:span 12;height:clamp(230px,62vw,460px)}
+ .gal figure.alta{height:auto;aspect-ratio:3/4.9}
+ .esc{columns:2;column-gap:20px}.esc li{font-size:21px}
+ .fim .tx{padding-left:max(5vw,16px);order:0}
+}
+</style>
+</head>
+<body>
+<header class="ab">
+  <div class="tx">
+    <div class="marca">Daniel Cagol<span>engenharia e design</span></div>
+    <h1>Arquitetura e projetos complementares na mesma obra</h1>
+    <p>A casa que você vê e tudo o que a faz funcionar: estrutura, água, esgoto, energia e climatização, sobrepostos e conferidos antes de começar a construir.</p>
+    <div class="bts"><a class="bt" href="#camadas">Abrir as camadas</a><a class="bt v" href="#projetos">Ver projetos</a></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 2576 1438" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Render de casa em concreto e madeira com o traçado da estrutura, da hidráulica e da elétrica desenhado sobre a fachada">
+      <defs><linearGradient id="g"><stop offset="0" stop-color="#1e1410" stop-opacity="0"/><stop offset=".22" stop-color="#1e1410" stop-opacity=".66"/><stop offset="1" stop-color="#1e1410" stop-opacity=".6"/></linearGradient></defs>
+      <image href="img/casa-concreto.jpg" width="2576" height="1438"/>
+      <path d="M1085 262 1728 252V168H1841V655H2006V1075H1085Z" fill="url(#g)"/>
+      <g fill="none" stroke-linecap="square" stroke-linejoin="round">
+        <g stroke="#fff" stroke-width="7"><path d="M1090 290H1722M1090 325H1722M1090 660H1722M1090 710H1905M1330 325V660M1362 325V660M1690 325V660M1722 290V710M1330 710V1070M1362 710V1070M1880 740V1075M1910 740V1075M1295 1075H1397V1118H1295ZM1845 1080H1947V1123H1845Z"/><path stroke-width="3" d="M1090 307H1722M1090 685H1880M1346 325V660M1706 325V660M1346 710V1070M1895 740V1075"/></g>
+        <g stroke="#3f9bff" stroke-width="13"><path d="M1785 215V600H1560V505M1560 600H1440V520M1785 600V900H1640V960M1785 230H1755"/><path stroke="#a9d8ff" stroke-width="20" d="M1500 625H1820V1040H1420"/></g>
+        <g stroke="#ffc21a" stroke-width="8"><path d="M1235 1010V765H1810M1235 765V350H1650M1235 440H1140V560M1450 765V800M1630 765V800M1800 765V800M1420 350V385M1560 350V385"/><path fill="#1e1410" d="M1200 860H1270V960H1200Z"/></g>
+        <g stroke="#ff6a55" stroke-width="10"><path d="M1420 430H1540V470H1420ZM1540 450H1600V340M1090 390H1190V430H1090Z"/></g>
+      </g>
+      <g fill="#fff2b8" stroke="#ffc21a" stroke-width="6"><circle cx="1450" cy="812" r="15"/><circle cx="1630" cy="812" r="15"/><circle cx="1800" cy="812" r="15"/><circle cx="1420" cy="396" r="15"/><circle cx="1560" cy="396" r="15"/></g>
+    </svg>
+    <figcaption>Render de projeto com traçado técnico ilustrativo</figcaption>
+  </figure>
+</header>
+
+<main>
+<section class="b cam" id="camadas"><div class="in">
+  <div class="lado">
+    <div class="intro"><h2>Uma casa, cinco projetos sobrepostos</h2><p style="margin-top:14px">Junte as camadas para ver a casa pronta ou separe para ver cada projeto. Arraste o modelo para girar.</p></div>
+    <div class="ctl">
+      <label for="separar">Distância entre as camadas</label>
+      <input type="range" id="separar" min="0" max="100" value="100">
+      <div class="bts"><button type="button" data-sep="0">Juntar tudo</button><button type="button" data-sep="100">Separar</button></div>
+      <label class="rx" for="raiox"><input type="checkbox" id="raiox"> Arquitetura transparente</label>
+    </div>
+    <ul class="lista">
+      <li><label style="--c:#ff8a3d"><input type="checkbox" id="c-arq" data-camada="arquitetura" checked><b>Arquitetura</b><span>Volumes, fachada, esquadrias, acabamentos e paisagismo.</span></label></li>
+      <li><label style="--c:#ff6a55"><input type="checkbox" id="c-cli" data-camada="clima" checked><b>Climatização</b><span>Evaporadoras, condensadoras, linhas frigorígenas e drenos.</span></label></li>
+      <li><label style="--c:#ffc21a"><input type="checkbox" id="c-ele" data-camada="eletrica" checked><b>Elétrica e luminotécnica</b><span>Quadro, eletrodutos, circuitos, tomadas e pontos de luz.</span></label></li>
+      <li><label style="--c:#6db4ff"><input type="checkbox" id="c-hid" data-camada="hidro" checked><b>Hidrossanitário</b><span>Reservatório, água fria, esgoto e caixas de inspeção.</span></label></li>
+      <li><label style="--c:#d8d2c8"><input type="checkbox" id="c-est" data-camada="estrutura" checked><b>Estrutura</b><span>Sapatas, pilares, vigas e lajes.</span></label></li>
+    </ul>
+    <p class="nota">Modelo ilustrativo, inspirado na casa da abertura. Não é o projeto executivo dela.</p>
+  </div>
+  <div id="palco" role="img" aria-label="Vista explodida de uma casa: estrutura embaixo, depois hidrossanitário, elétrica, climatização e arquitetura no topo">
+    <img class="sem" src="img/camadas.jpg" alt="">
+    <span class="etq" style="--c:#d8d2c8;opacity:0">Estrutura</span><span class="etq" style="--c:#6db4ff;opacity:0">Hidrossanitário</span><span class="etq" style="--c:#ffc21a;opacity:0">Elétrica</span><span class="etq" style="--c:#ff6a55;opacity:0">Climatização</span><span class="etq" style="--c:#ff8a3d;opacity:0">Arquitetura</span>
+  </div>
+</div></section>
+
+<section id="projetos" style="padding-bottom:12px">
+  <div class="b" style="padding-bottom:0"><div class="in topo"><h2>Projetos de casas, comércio, saúde e hotelaria</h2><p>Imagens de projeto do escritório, da residência térrea ao hotel em torre.</p></div></div>
+  <div class="gal">
+    <figure style="--s:8;--h:50vw"><img src="img/studios.jpg" alt="Edifício de studios sobre embasamento de concreto com garagem, brises de madeira e escada metálica" loading="lazy"><figcaption>Studios sobre garagem<small>Concreto aparente, aço e ripado</small></figcaption></figure>
+    <figure class="alta" style="--s:4;--h:50vw"><img src="img/hotel.jpg" alt="Fachada frontal de torre de hotel à noite, com sacadas iluminadas, faixa azul da piscina e embasamento em painel de madeira" loading="lazy"><figcaption>Hotel em torre<small>Piscina na transição do embasamento</small></figcaption></figure>
+    <figure style="--s:5;--h:32vw"><img src="img/casa-ripada.jpg" alt="Casa térrea com pórtico escuro, ripado de madeira e garagem iluminada" loading="lazy"><figcaption>Casa com pórtico<small>Ripado e iluminação embutida</small></figcaption></figure>
+    <figure style="--s:7;--h:32vw"><img src="img/casa-palmeiras.jpg" alt="Residência de dois pavimentos com palmeiras e muro de concreto ao entardecer" loading="lazy"><figcaption>Residência com palmeiras<small>Pedra, concreto e brises</small></figcaption></figure>
+    <figure style="--s:7;--h:36vw"><img src="img/corporativo.jpg" alt="Edifício corporativo de três pavimentos com vidro, painéis escuros e terraço verde" loading="lazy"><figcaption>Sede corporativa<small>Vidro, painel metálico e terraço</small></figcaption></figure>
+    <figure style="--s:5;--h:36vw"><img src="img/salao.jpg" alt="Salão com forro ripado, vigas metálicas pretas e varanda" loading="lazy"><figcaption>Salão e varanda<small>Viga metálica alinhada ao forro</small></figcaption></figure>
+    <figure style="--s:6;--h:34vw"><img src="img/casa-pedra.jpg" alt="Casa com telhado cerâmico cinza, pedra natural e garagem para três carros" loading="lazy"><figcaption>Casa em pedra e telha<small>Varanda sobre a garagem</small></figcaption></figure>
+    <figure style="--s:6;--h:34vw"><img src="img/clinica.jpg" alt="Recepção de clínica com painéis de madeira e balcão iluminado" loading="lazy"><figcaption>Recepção de clínica<small>Interiores para a área da saúde</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="b enc"><div class="in">
+  <h2>Onde um projeto esbarra no outro</h2>
+  <p style="margin-top:14px">Compatibilizar é sobrepor os desenhos e resolver esses encontros no papel, sem quebrar parede depois.</p>
+  <div class="par" id="par"></div>
+</div></section>
+
+<section class="b"><div class="in">
+  <h2>O que pode entrar no pacote</h2>
+  <ul class="esc"><li>Arquitetônico</li><li>Estrutural</li><li>Hidrossanitário</li><li>Elétrico</li><li>Luminotécnico</li><li>Ar-condicionado</li><li>Prevenção de incêndio (PSCIP)</li><li>Interiores e marcenaria</li><li>Paisagismo</li><li>Vigilância Sanitária</li></ul>
+</div></section>
+</main>
+
+<footer class="fim">
+  <img src="img/casa-concreto.jpg" alt="Casa em concreto e madeira ao entardecer, com jardineira suspensa" loading="lazy">
+  <div class="tx">
+    <h2>Vamos sobrepor o seu projeto?</h2>
+    <dl><div>Daniel Fernando Cagol, engenheiro civil</div><div>CREA-PR 144699/D</div><div>Pato Branco, Paraná</div><div>(46) 99104-8284</div></dl>
+    <div class="bts"><a class="bt" href="https://wa.me/5546991048284">Conversar no WhatsApp</a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const C = { Estrutura: '#d8d2c8;box-shadow:inset 0 0 0 1px #8b7d70', Hidrossanitário: '#6db4ff', Elétrica: '#ffc21a', Climatização: '#ff7a66', Arquitetura: '#ff8a3d' };
+  const pares = [
+    ['Estrutura', 'Hidrossanitário', 'Tubo de esgoto e viga', 'O tubo precisa de caimento e nem sempre passa sob a viga. A saída é mudar o traçado, criar um shaft ou prever a passagem no cálculo.'],
+    ['Climatização', 'Arquitetura', 'Dreno, rede e forro', 'Linhas e drenos pedem altura acima do forro. O rebaixo é definido junto com o pé-direito e a paginação.'],
+    ['Estrutura', 'Arquitetura', 'Pilar, vaga e esquadria', 'Um pilar fora do lugar tira uma vaga ou corta uma janela. A malha é ajustada à planta antes do cálculo final.'],
+    ['Elétrica', 'Arquitetura', 'Ponto de luz e marcenaria', 'Tomadas, fitas de LED e interruptores seguem o layout dos móveis, para nada ficar atrás do armário.'],
+    ['Elétrica', 'Climatização', 'Carga e quadro', 'Cada equipamento entra na soma de cargas, com circuito próprio e espaço reservado no quadro.'],
+    ['Hidrossanitário', 'Arquitetura', 'Shaft e banheiro', 'Banheiros alinhados entre pavimentos encurtam a tubulação e deixam o shaft acessível para manutenção.']
+  ];
+  document.getElementById('par').innerHTML = pares.map(([a, b, t, d]) =>
+    `<div><span class="ch"><i style="background:${C[a]}">${a}</i><i style="background:${C[b]}">${b}</i></span><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="camadas.js"></script>
+</body>
+</html>

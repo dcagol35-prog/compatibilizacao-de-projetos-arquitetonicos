@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Daniel Cagol, engenharia e design</title>
-<meta name="claude:search" content="Portfólio de escritório de engenharia e design com cara de revista de arquitetura: cabeçalho com nome grande, foto de abertura com o traçado das instalações que liga e desliga, e galeria de projetos com filtro e imagem ampliada. Traz um modelo 3D interativo de uma casa em camadas (estrutura, hidrossanitário, elétrica, climatização e arquitetura), pontos de compatibilização, serviços e contato. Fundo branco, fotos grandes e laranja-madeira.">
+<meta name="claude:search" content="Portfólio de escritório de engenharia e design com cara de revista de arquitetura: cabeçalho com nome grande, foto de abertura com o traçado das instalações que liga e desliga, e galeria de projetos com filtro e imagem ampliada. Traz um modelo 3D interativo de uma casa em camadas (estrutura, hidrossanitário, elétrica, climatização e arquitetura), pontos de compatibilização, serviços e contato. Fundo branco, fotos grandes e azul-petróleo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131211);--ink:light-dark(#141312,#f3f0ec);--mut:light-dark(#5f5a55,#b5aea6);--fio:light-dark(#d6d2cd,#3b3733);--conc:light-dark(#eceae6,#1e1c1a);--mad:#b3440f;--link:light-dark(#b3440f,#ff9a5c);--esc:#171310}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131211);--ink:light-dark(#141312,#f3f0ec);--mut:light-dark(#5f5a55,#b5aea6);--fio:light-dark(#d6d2cd,#3b3733);--conc:light-dark(#eceae6,#1e1c1a);--cor:#0d4a5a;--link:light-dark(#0d5a6e,#7fc8da);--esc:#171310}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -21,12 +21,12 @@ p{max-width:62ch}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #ffb000;outline-offset:3px}
+:focus-visible{outline:3px solid #2f9bff;outline-offset:3px}
 .in{max-width:1440px;margin:auto;padding-inline:max(3.2vw,16px)}
 .b{padding-block:clamp(52px,7vw,104px)}
 .bts{display:flex;flex-wrap:wrap;gap:10px}
-.bt,.bts button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--mad);color:#fff;font-weight:600;text-decoration:none;border:0}
-.bt:hover,.bts button:hover{background:#8f340a}
+.bt,.bts button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--cor);color:#fff;font-weight:600;text-decoration:none;border:0}
+.bt:hover,.bts button:hover{background:#13677d}
 
 /* Cabeçalho */
 .cab{display:flex;justify-content:space-between;align-items:end;gap:16px;padding-block:24px 18px}
@@ -53,7 +53,7 @@ nav a:last-child{margin-left:auto;color:var(--link)}
 .topo h2{max-width:15em}
 .fil{display:flex;flex-wrap:wrap;gap:4px 22px}
 .fil button{min-height:44px;padding:0;background:none;border:0;border-bottom:3px solid transparent;font-weight:600;color:var(--mut)}
-.fil button[aria-pressed=true]{color:var(--ink);border-color:var(--mad)}
+.fil button[aria-pressed=true]{color:var(--ink);border-color:var(--cor)}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 20px}
 .gal figure{grid-column:span 6;display:flex;flex-direction:column}
 .gal figure[hidden]{display:none}
@@ -90,7 +90,7 @@ input[type=checkbox]{appearance:none;width:24px;height:24px;margin:0;border:2px 
 input[type=checkbox]:checked{background:var(--c,#fff);box-shadow:inset 0 0 0 3px var(--esc)}
 .ctl{display:grid;gap:10px}
 .ctl>label{font-weight:600}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff8a3d;cursor:pointer}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#7fc8da;cursor:pointer}
 .rx{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
 .nota{font-size:14px;color:#c4b8ad}
 
@@ -107,7 +107,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff8a3d;cursor:po
 .esc li{break-inside:avoid;border-top:1px solid var(--ink);padding:13px 0 17px;font-size:21px;font-weight:600;line-height:1.25}
 
 /* Contato */
-.fim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mad);color:#fff}
+.fim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--cor);color:#fff}
 .fim .tx{padding:clamp(40px,5vw,80px) max(3.2vw,16px);display:grid;gap:26px;align-content:center;order:-1}
 .fim img{min-height:300px}
 .fim dl{display:grid;gap:4px;font-size:18px}
@@ -120,7 +120,7 @@ dialog img{object-fit:contain}
 dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:14px max(3.2vw,16px)}
 dialog p{color:#cfc8c0;font-size:16px}
 dialog .bts button{background:#fff;color:#141312;padding:0 16px}
-dialog .bts button:hover{background:#ffd9bf}
+dialog .bts button:hover{background:#cfe8ee}
 
 @media(max-width:860px){
  .texto,.cam .in,.duas,.fim{grid-template-columns:minmax(0,1fr)}
@@ -196,7 +196,7 @@ dialog .bts button:hover{background:#ffd9bf}
       <label class="rx" for="raiox"><input type="checkbox" id="raiox"> Arquitetura transparente</label>
     </div>
     <ul class="lista">
-      <li><label style="--c:#ff8a3d"><input type="checkbox" id="c-arq" data-camada="arquitetura" checked><b>Arquitetura</b><span>Volumes, fachada, esquadrias, acabamentos e paisagismo.</span></label></li>
+      <li><label style="--c:#9bd18b"><input type="checkbox" id="c-arq" data-camada="arquitetura" checked><b>Arquitetura</b><span>Volumes, fachada, esquadrias, acabamentos e paisagismo.</span></label></li>
       <li><label style="--c:#ff6a55"><input type="checkbox" id="c-cli" data-camada="clima" checked><b>Climatização</b><span>Evaporadoras, condensadoras, linhas frigorígenas e drenos.</span></label></li>
       <li><label style="--c:#ffc21a"><input type="checkbox" id="c-ele" data-camada="eletrica" checked><b>Elétrica e luminotécnica</b><span>Quadro, eletrodutos, circuitos, tomadas e pontos de luz.</span></label></li>
       <li><label style="--c:#6db4ff"><input type="checkbox" id="c-hid" data-camada="hidro" checked><b>Hidrossanitário</b><span>Reservatório, água fria, esgoto e caixas de inspeção.</span></label></li>
@@ -206,7 +206,7 @@ dialog .bts button:hover{background:#ffd9bf}
   </div>
   <div id="palco" role="img" aria-label="Vista explodida de uma casa: estrutura embaixo, depois hidrossanitário, elétrica, climatização e arquitetura no topo">
     <img class="sem" src="img/camadas.jpg" alt="">
-    <span class="etq" style="--c:#d8d2c8;opacity:0">Estrutura</span><span class="etq" style="--c:#6db4ff;opacity:0">Hidrossanitário</span><span class="etq" style="--c:#ffc21a;opacity:0">Elétrica</span><span class="etq" style="--c:#ff6a55;opacity:0">Climatização</span><span class="etq" style="--c:#ff8a3d;opacity:0">Arquitetura</span>
+    <span class="etq" style="--c:#d8d2c8;opacity:0">Estrutura</span><span class="etq" style="--c:#6db4ff;opacity:0">Hidrossanitário</span><span class="etq" style="--c:#ffc21a;opacity:0">Elétrica</span><span class="etq" style="--c:#ff6a55;opacity:0">Climatização</span><span class="etq" style="--c:#9bd18b;opacity:0">Arquitetura</span>
   </div>
 </div></section>
 
@@ -234,7 +234,7 @@ dialog .bts button:hover{background:#ffd9bf}
 
 <script>
 {
-  const C = { Estrutura: '#d8d2c8;box-shadow:inset 0 0 0 1px #8b7d70', Hidrossanitário: '#6db4ff', Elétrica: '#ffc21a', Climatização: '#ff7a66', Arquitetura: '#ff8a3d' };
+  const C = { Estrutura: '#d8d2c8;box-shadow:inset 0 0 0 1px #8b7d70', Hidrossanitário: '#6db4ff', Elétrica: '#ffc21a', Climatização: '#ff7a66', Arquitetura: '#9bd18b' };
   const pares = [
     ['Estrutura', 'Hidrossanitário', 'Tubo de esgoto e viga', 'O tubo precisa de caimento e nem sempre passa sob a viga. A saída é mudar o traçado, criar um shaft ou prever a passagem no cálculo.'],
     ['Climatização', 'Arquitetura', 'Dreno, rede e forro', 'Linhas e drenos pedem altura acima do forro. O rebaixo é definido junto com o pé-direito e a paginação.'],
